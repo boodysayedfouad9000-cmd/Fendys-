@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FENDYS FRAGRANCES</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+:root{--bg:#faf7f2;--card:#fff;--text:#16130e;--muted:#6b6355;--border:#e5d9c3;--gold:#b58f22}
+body.dark{--bg:#12100c;--card:#1e1a13;--text:#f5eedd;--muted:#b8ab90;--border:#3a3222}
+body{font-family:Cairo,sans-serif;background:var(--bg);color:var(--text);transition:.4s;overflow-x:hidden}
+.float{position:fixed;font-size:2rem;opacity:.15;animation:float 9s ease-in-out infinite;pointer-events:none;z-index:0}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-45px) rotate(10deg)}}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+#intro{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 20%,#f1e6cf,#faf7f2 70%);display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;overflow:auto;color:#16130e}
+.intro-card{max-width:650px;width:100%;background:#fff;border:1px solid #e5d9c3;border-radius:30px;padding:40px 28px;box-shadow:0 25px 60px rgba(181,143,34,.3);margin:auto;animation:pop .7s}
+.intro-card .emoji{font-size:4.5rem;animation:float 3s ease-in-out infinite}
+h1{font-family:"Playfair Display",serif;font-size:2.6rem;letter-spacing:3px;margin:12px 0}
+h1 span,h2 span{color:var(--gold)}
+.slogan{font-weight:900;color:#7a6420;font-size:1.15rem}
+.intro-card p{color:#6b6355;line-height:2;margin:16px 0}
+.points{text-align:right;background:#faf7f2;border:1px solid #e5d9c3;border-radius:18px;padding:18px 22px;margin:18px 0;line-height:2.1;font-weight:700}
+.btn{display:inline-block;background:#16130e;color:#f3cf65;border:0;padding:12px 24px;border-radius:999px;font-weight:900;cursor:pointer;text-decoration:none;margin:5px 3px;font-family:Cairo;font-size:1rem;transition:.25s}
+.btn:hover{background:var(--gold);color:#fff;transform:translateY(-3px)}
+.btn.gold{background:linear-gradient(135deg,#f3cf65,#b58f22);color:#16130e}
+.hidden{display:none!important}
+header{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);z-index:10}
+.nav{max-width:1150px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-family:"Playfair Display",serif;font-size:1.4rem;font-weight:900;letter-spacing:3px}
+.logo span{color:var(--gold)}
+main{max-width:1150px;margin:auto;padding:24px 20px 50px;position:relative;z-index:1}
+.hero{text-align:center;padding:65px 20px;background:linear-gradient(160deg,var(--card),#f1e6cf);border:1px solid var(--border);border-radius:32px;margin-bottom:22px;animation:pop .7s}
+body.dark .hero{background:linear-gradient(160deg,#241e13,#16130e)}
+.hero .emoji{font-size:4.8rem;animation:float 3.5s ease-in-out infinite}
+.hero p{color:var(--muted);margin:12px auto;max-width:650px;line-height:2}
+h2{font-family:"Playfair Display",serif;font-size:1.9rem;margin:34px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:26px;transition:.3s;text-align:center;animation:pop .6s both;height:100%}
+.card:hover{transform:translateY(-8px) rotate(-.5deg);box-shadow:0 24px 48px rgba(181,143,34,.28);border-color:var(--gold)}
+.card .icon{font-size:3.2rem}
+.card h3{margin:10px 0 6px}
+.card p{color:var(--muted);line-height:1.9;margin-bottom:12px}
+.tag{display:inline-block;background:#16130e;color:#f3cf65;padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:800}
+.featured{background:#16130e;color:#fff;border-radius:30px;padding:45px 24px;text-align:center;border:1px solid var(--gold)}
+.featured h2{color:#f3cf65;margin-top:8px}
+.featured p{color:#cfc7b4;line-height:2;max-width:650px;margin:auto}
+.about{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:30px;line-height:2.1;color:var(--muted);font-size:1.05rem}
+.about b{color:var(--text)}
+.search{width:100%;padding:16px 22px;border-radius:999px;border:2px solid var(--border);background:var(--card);color:var(--text);font-family:Cairo;font-size:1rem;font-weight:700;margin-bottom:18px;outline:none}
+.search:focus{border-color:var(--gold)}
+footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid var(--border);line-height:2.2;position:relative;z-index:1}
+footer a{color:var(--gold);font-weight:900;text-decoration:none}
+#top{position:fixed;bottom:22px;left:22px;z-index:50;width:54px;height:54px;border-radius:50%;border:0;background:linear-gradient(135deg,#f3cf65,#b58f22);font-size:1.4rem;cursor:pointer;box-shadow:0 15px 30px rgba(0,0,0,.25)}
+/* تيك توك مميز + التلاتة جنب بعض */
+.socials{max-width:650px;margin:18px auto 0}
+.tiktok-main{display:flex;align-items:center;justify-content:center;gap:14px;background:#000;color:#fff;text-decoration:none;padding:20px;border-radius:24px;font-size:1.3rem;font-weight:900;box-shadow:6px 6px 0 #fe2c55,-6px -6px 0 #25f4ee;transition:.25s;margin-bottom:16px}
+.tiktok-main:hover{transform:translateY(-4px) scale(1.02)}
+.tiktok-main small{display:block;font-size:.85rem;color:#ccc;font-weight:700}
+.social-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.social-row a{text-decoration:none;color:#fff;font-weight:900;padding:16px 8px;border-radius:20px;text-align:center;transition:.25s}
+.social-row a:hover{transform:translateY(-4px)}
+.social-row .insta{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+.social-row .yt{background:#ff0000}
+.social-row .fb{background:#1877f2}
+.social-row span{display:block;font-size:1.7rem;margin-bottom:4px}
+@media(max-width:600px){h1{font-size:1.9rem}.nav{justify-content:center;text-align:center}.social-row a{font-size:.85rem;padding:13px 4px}}
+</style></head><body>
+
+<span class="float" style="top:12%;right:4%">🧴</span>
+<span class="float" style="top:45%;left:3%;animation-delay:1.5s">✨</span>
+<span class="float" style="top:75%;right:6%;animation-delay:3s">👑</span>
+
+<!-- لمحة عن محتواه قبل الدخول -->
+<div id="intro"><div class="intro-card">
+<div class="emoji">🧴✨</div>
+<h1>FENDYS <span>FRAGRANCES</span></h1>
+<div class="slogan">"I Tell You What You'll Actually Smell"</div>
+<p>لمحة سريعة قبل ما تخش 👇<br>Fendys صانع محتوى عطور، بيقولك بصراحة هتشم إيه بجد لما ترش العطر، من غير مبالغة ولا كلام تسويقي.</p>
+<div class="points">
+🎁 بيفتح بوكسات عطور كاملة قدام الكاميرا<br>
+🧴 بيعمل ريفيوهات صريحة عن الثبات والفوحان<br>
+💰 بيقارن أسعار العطور: يستاهل ولا لأ؟<br>
+🔥 أشهر فيديو عنده: بوكس إبراهيم القرشي الكامل
+</div>
+<button class="btn gold" onclick="enter()">ادخل الموقع ✨</button>
+<div class="socials">
+<a class="tiktok-main" target="_blank" href="https://www.tiktok.com/@fendysfragrances">
+<span style="font-size:2.4rem">🎵</span>
+<span>TikTok<small>@fendysfragrances — الأكاونت الأساسي 🔥</small></span></a>
+<div class="social-row">
+<a class="insta" target="_blank" href="https://www.instagram.com/fendysfragrances"><span>📸</span>Instagram</a>
+<a class="yt" target="_blank" href="https://www.youtube.com/@fendysfragrances"><span>▶️</span>YouTube</a>
+<a class="fb" target="_blank" href="https://www.facebook.com/fendysfragrances"><span>👍</span>Facebook</a>
+</div></div>
+</div></div>
+
+<header><div class="nav">
+<div class="logo">FENDYS <span>FRAGRANCES</span></div>
+<div>
+<a class="btn" target="_blank" href="https://www.tiktok.com/@fendysfragrances">🎵 TikTok</a>
+<a class="btn gold" target="_blank" href="https://www.instagram.com/fendysfragrances">📸 Instagram</a>
+<a class="btn" target="_blank" href="https://www.youtube.com/@fendysfragrances">▶️ YouTube</a>
+<a class="btn" target="_blank" href="https://www.facebook.com/fendysfragrances">👍 Facebook</a>
+<button class="btn" onclick="document.body.classList.toggle('dark')">🌙</button>
+</div></div></header>
+
+<main>
+<section class="hero">
+<div class="emoji">🧴✨</div>
+<h1>FENDYS <span>FRAGRANCES</span></h1>
+<div class="slogan">"I Tell You What You'll Actually Smell"</div>
+<p>هنا هتلاقي لمحة عن محتواه، أشهر فيديوهاته، والعطور اللي اتكلم عنها.</p>
+<a class="btn gold" href="#about">عن محتواه 👇</a>
+<a class="btn" href="#perfumes">العطور 🧴</a>
+<a class="btn" href="#accounts">أكاونتاته 📱</a>
+</section>
+
+<h2 id="about">👤 لمحة عن <span>محتواه</span></h2>
+<div class="about">Fendys بيعمل محتوى عطور مختلف، فكرته الأساسية إنه يقولك <b>هتشم إيه بجد</b> لما تجرب العطر، مش الكلام المكتوب على العلبة. بيفتح بوكسات كاملة، يجرب العطور واحد واحد، ويقارن بين عطور كتير بسعر معين وعطر واحد فخم بنفس السعر تقريباً، عشان يساعدك تختار صح قبل ما تدفع.</div>
+
+<section class="featured" style="margin-top:24px">
+<div style="font-size:4rem">🎁</div>
+<h2>🔥 أشهر فيديو عنده</h2>
+<p>بوكس إبراهيم القرشي الكامل، فتحه وجرب كل العطور اللي جواه واحد واحد. ده أكتر فيديو مشهور عنده على تيك توك.</p><br>
+<a class="btn gold" target="_blank" href="https://www.tiktok.com/search?q=fendysfragrances%20Ibrahim%20Al%20Qurashi%20box">▶️ شوف نفس الفيديو</a>
+</section>
+
+<h2 id="perfumes">🧴 عطور <span>اتكلم عنها</span></h2>
+<input class="search" id="search" placeholder="🔍 دور على عطر... اكتب اسمه هنا" oninput="render()">
+<div class="grid" id="grid"></div>
+
+<h2>⭐ هو بيعمل <span>إيه بالظبط؟</span></h2>
+<div class="grid">
+<div class="card"><div class="icon">🎁</div><h3>فتح بوكسات</h3><p>بوكسات عطور كاملة قدام الكاميرا، وتجربة كل اللي جواها.</p></div>
+<div class="card"><div class="icon">👃</div><h3>هتشم إيه بجد؟</h3><p>وصف صريح لريحة العطر الحقيقية، من غير مبالغة.</p></div>
+<div class="card"><div class="icon">💰</div><h3>مقارنة أسعار</h3><p>عطور كتير قصاد عطر واحد فخم، ويستاهل سعره ولا لأ.</p></div>
+</div>
+
+<h2 id="accounts">📱 أكاونتاته <span>كلها</span></h2>
+<div class="socials">
+<a class="tiktok-main" target="_blank" href="https://www.tiktok.com/@fendysfragrances">
+<span style="font-size:2.4rem">🎵</span>
+<span>TikTok<small>@fendysfragrances — الأكاونت الأساسي 🔥</small></span></a>
+<div class="social-row">
+<a class="insta" target="_blank" href="https://www.instagram.com/fendysfragrances"><span>📸</span>Instagram</a>
+<a class="yt" target="_blank" href="https://www.youtube.com/@fendysfragrances"><span>▶️</span>YouTube</a>
+<a class="fb" target="_blank" href="https://www.facebook.com/fendysfragrances"><span>👍</span>Facebook</a>
+</div></div>
+</main>
+
+<footer><b>FENDYS FRAGRANCES ✨</b><br>@fendysfragrances — I Tell You What You'll Actually Smell<br>
+<a target="_blank" href="https://www.tiktok.com/@fendysfragrances">🎵 TikTok</a> |
+<a target="_blank" href="https://www.instagram.com/fendysfragrances">📸 Instagram</a> |
+<a target="_blank" href="https://www.youtube.com/@fendysfragrances">▶️ YouTube</a> |
+<a target="_blank" href="https://www.facebook.com/fendysfragrances">👍 Facebook</a>
+</footer>
+
+<button id="top" onclick="scrollTo({top:0,behavior:'smooth'})">⬆️</button>
+
+<script>
+function enter(){document.getElementById('intro').classList.add('hidden')}
+const PERFUMES=[
+['🎁','بوكس إبراهيم القرشي الكامل','أشهر فيديو عنده، فتح البوكس وجرب كل عطوره.','🔥 الأشهر','https://www.tiktok.com/search?q=fendysfragrances%20Ibrahim%20Al%20Qurashi%20box'],
+['🖤','Black Diamond Incense','بخور غامض وفخم من إبراهيم القرشي.','👑 فخم','https://www.tiktok.com/search?q=fendysfragrances%20Black%20Diamond%20Incense'],
+['🔥','King Tobacco','توباكو تقيل وحضور قوي.','💪 قوي','https://www.tiktok.com/search?q=fendysfragrances%20King%20Tobacco'],
+['💙','Turathi Electric','انتعاش ملفت من Afnan.','🌊 منعش','https://www.tiktok.com/search?q=fendysfragrances%20Turathi%20Electric'],
+['🌊','9AM Dive','نضافة وانتعاش صيفي.','☀️ صيفي','https://www.tiktok.com/search?q=fendysfragrances%209AM%20Dive'],
+['🍯','Teriaq Intense','حلاوة غنية من Lattafa.','🍯 حلو','https://www.tiktok.com/search?q=fendysfragrances%20Teriaq%20Intense'],
+['✨','Khamrah Waha','من عيلة خمرة المشهورة.','🔥 تريند','https://www.tiktok.com/search?q=fendysfragrances%20Khamrah%20Waha'],
+['🏝️','Island Dreams','إحساس جزيرة وانتعاش.','🏝️ منعش','https://www.tiktok.com/search?q=fendysfragrances%20Island%20Dreams']];
+function render(){
+const q=document.getElementById('search').value.toLowerCase();
+const list=PERFUMES.filter(p=>p.join(' ').toLowerCase().includes(q));
+document.getElementById('grid').innerHTML=list.length?list.map((p,i)=>`
+<a href="${p[4]}" target="_blank" style="text-decoration:none;color:inherit">
+<div class="card" style="animation-delay:${i*.07}s;cursor:pointer">
+<span class="tag">${p[3]}</span>
+<div class="icon">${p[0]}</div><h3>${p[1]}</h3><p>${p[2]}</p>
+<span class="btn">▶️ شوف نفس الفيديو</span>
+</div></a>`).join('')
+:'<div class="card">😅 ملقيناش العطر ده</div>';
+}
+render();
+</script></body></html>
